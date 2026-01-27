@@ -1,5 +1,5 @@
-﻿* @org/backend-team
-/src/auth/ @org/security-team
-/src/payments/ @org/payments-team
-/src/orders/ @org/backend-team
-/infra/ @org/devops-team
+﻿* @meiyananthamp @josephkuruvilla
+/src/auth/ @meiyananthamp @josephkuruvilla
+/src/payments/ @meiyananthamp @josephkuruvilla
+/src/orders/ @meiyananthamp @josephkuruvilla
+/infra/ @meiyananthamp @josephkuruvilla
