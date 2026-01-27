@@ -2,6 +2,10 @@
 
 const refunds = [];
 
+function normalizeAmount(amount) {
+  return amount.toFixed(2);
+}
+
 function refund(payload) {
   // TODO: validate original charge exists
   const amount = Math.round(payload.amount * 100) / 100;
