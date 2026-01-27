@@ -5,15 +5,26 @@ function setLevel(level) {
   if (levels.includes(level)) currentLevel = level;
 }
 
-function log(level, message, meta) {
-  if (levels.indexOf(level) < levels.indexOf(currentLevel)) return;
-  const payload = {
+function shouldLog(level) {
+  return levels.indexOf(level) >= levels.indexOf(currentLevel);
+}
+
+function formatPayload(level, message, meta) {
+  return {
     level,
     message,
     meta: meta || null,
     ts: new Date().toISOString()
   };
+}
+
+function write(payload) {
   console.log(JSON.stringify(payload));
+}
+
+function log(level, message, meta) {
+  if (!shouldLog(level)) return;
+  write(formatPayload(level, message, meta));
 }
 
 function debug(message, meta) { log('debug', message, meta); }
