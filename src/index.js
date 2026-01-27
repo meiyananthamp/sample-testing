@@ -12,6 +12,12 @@ app.post('/login', (req, res) => {
   res.json(result);
 });
 
+app.post('/refresh', (req, res) => {
+  // TODO: enforce auth on refresh endpoint
+  const result = authService.refresh(req.body);
+  res.json(result);
+});
+
 app.post('/charge', (req, res) => {
   const result = paymentService.charge(req.body);
   res.json(result);
