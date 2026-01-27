@@ -18,10 +18,11 @@ It includes obvious bugs, missing tests, risky changes, and mixed concerns on pu
 3. Keep some changes missing tests or add TODOs to trigger reviewer feedback.
 
 ## Suggested PRs for demo
-- Auth: token refresh flow with missing tests
-- Payments: refund rounding fix that introduces a regression
-- Infra: default env/config tweaks that could break production
-- Logger: large refactor with mostly cosmetic changes
+Open PRs from these prepared branches:
+- `feature/auth-token-refresh` auth token refresh flow with missing tests
+- `bugfix/refund-rounding` refund rounding fix that introduces a regression
+- `infra/change-env-defaults` default env/config tweaks that could break production
+- `chore/logger-refactor` large refactor with mostly cosmetic changes
 
 ## Expected bot behavior
 - Auto-assign reviewers based on CODEOWNERS
