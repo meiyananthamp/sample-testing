@@ -30,6 +30,26 @@ Open PRs from these prepared branches:
 - Flag missing tests and TODOs
 - Leave AI comments on suspicious logic changes
 
+## GitHub App review bot
+Use the included script to submit reviews as a GitHub App (shows as `AppName[bot]`).
+
+Required env vars:
+- `GITHUB_APP_ID`
+- `GITHUB_APP_INSTALLATION_ID`
+- `GITHUB_APP_PRIVATE_KEY_PATH` (path to the PEM key)
+- `GITHUB_REPO` (owner/name)
+- `PR_NUMBER`
+
+Optional env vars:
+- `REVIEW_EVENT` (defaults to `COMMENT`)
+- `REVIEW_BODY` (defaults to a short message)
+- `REVIEW_COMMENTS_PATH` (JSON array of inline comments)
+
+Example:
+```
+node scripts/github-app-review.js
+```
+
 ## Notes
 - Do not treat this as production code.
 - The bugs are intentional. Please do not fix them.
