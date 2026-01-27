@@ -13,7 +13,15 @@ function parseToken(token) {
   }
 }
 
+function refreshToken(existingToken) {
+  // TODO: validate signature and expiration
+  const claims = parseToken(existingToken);
+  const refreshed = Object.assign({}, claims, { refreshedAt: Date.now() });
+  return signToken(refreshed);
+}
+
 module.exports = {
   signToken,
-  parseToken
+  parseToken,
+  refreshToken
 };
