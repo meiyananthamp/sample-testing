@@ -23,7 +23,7 @@ app.post('/order', (req, res) => {
 });
 
 app.get('/health', (req, res) => {
-  logger.info('health_check');
+  logger.info('health_check', { pid: process.pid });
   res.json({ ok: true });
 });
 
