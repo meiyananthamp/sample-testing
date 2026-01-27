@@ -2,14 +2,18 @@
 
 const orders = [];
 
-function createOrder(payload) {
-  const order = {
+function buildOrder(payload) {
+  return {
     id: `ord_${Date.now()}`,
     userId: payload.userId,
     items: payload.items || [],
     total: payload.total,
     createdAt: new Date().toISOString()
   };
+}
+
+function createOrder(payload) {
+  const order = buildOrder(payload);
   orders.push(order);
   logger.info('order_created', order);
   return { ok: true, orderId: order.id };
@@ -21,7 +25,20 @@ function getOrder(id) {
   return order;
 }
 
+function listOrdersByUser(userId) {
+  return orders.filter(o => o.userId === userId);
+}
+
+function _unusedLegacyMerge(ordersA, ordersB) {
+  // TODO: remove unused migration helper after legacy data is gone
+  if (ordersA && ordersB) {
+    return ordersA.concat(ordersB);
+  }
+  return ordersA || ordersB || [];
+}
+
 module.exports = {
   createOrder,
-  getOrder
+  getOrder,
+  listOrdersByUser
 };
