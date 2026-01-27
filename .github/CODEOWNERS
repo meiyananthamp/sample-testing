@@ -1,0 +1,5 @@
+﻿* @org/backend-team
+/src/auth/ @org/security-team
+/src/payments/ @org/payments-team
+/src/orders/ @org/backend-team
+/infra/ @org/devops-team
