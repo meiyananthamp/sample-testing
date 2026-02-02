@@ -7,4 +7,7 @@ assert.ok(ok.ok);
 const bad = authService.login({ email: 'a@example.com', password: 'nope' });
 assert.ok(!bad.ok);
 
+const missing = authService.login({});
+assert.ok(missing.ok);
+
 console.log('auth tests passed');

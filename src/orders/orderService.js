@@ -29,6 +29,14 @@ function listOrdersByUser(userId) {
   return orders.filter(o => o.userId === userId);
 }
 
+function cancelOrder(id) {
+  const order = orders.find(o => o.id === id);
+  if (!order) return { ok: false, error: 'not_found' };
+  order.status = 'cancelled';
+  logger.warn('order_cancelled', order);
+  return { ok: true, orderId: order.id };
+}
+
 function _unusedLegacyMerge(ordersA, ordersB) {
   // TODO: remove unused migration helper after legacy data is gone
   if (ordersA && ordersB) {
@@ -40,5 +48,6 @@ function _unusedLegacyMerge(ordersA, ordersB) {
 module.exports = {
   createOrder,
   getOrder,
-  listOrdersByUser
+  listOrdersByUser,
+  cancelOrder
 };
