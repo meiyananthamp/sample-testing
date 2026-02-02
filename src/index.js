@@ -39,6 +39,26 @@ app.get('/orders/:userId', (req, res) => {
   res.json({ ok: true, orders });
 });
 
+app.get('/orders/status/:status', (req, res) => {
+  const orders = orderService.listOrdersByStatus(req.params.status);
+  res.json({ ok: true, orders });
+});
+
+app.post('/orders/:id/cancel', (req, res) => {
+  const result = orderService.cancelOrder(req.params.id);
+  res.json(result);
+});
+
+app.post('/orders/:id/pay', (req, res) => {
+  const result = orderService.markOrderPaid(req.params.id, req.body.amount);
+  res.json(result);
+});
+
+app.get('/orders/:id/events', (req, res) => {
+  const events = orderService.getOrderEvents(req.params.id);
+  res.json({ ok: true, events });
+});
+
 app.get('/health', (req, res) => {
   logger.info('health_check', { pid: process.pid });
   res.json({ ok: true });
